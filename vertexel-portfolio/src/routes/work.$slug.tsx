@@ -131,8 +131,12 @@ function WorkDetail() {
             <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.gallery.map((g, i) => (
                 <Reveal key={i} delay={i * 0.05}>
-                  <div className="rounded-2xl overflow-hidden border border-border">
-                    <img src={g} alt="" className="w-full" />
+                  <div className="flex max-h-[70vh] items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
+                    <img
+                      src={g}
+                      alt=""
+                      className="block max-h-[70vh] max-w-full object-contain"
+                    />
                   </div>
                 </Reveal>
               ))}
