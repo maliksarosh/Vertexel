@@ -19,7 +19,9 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <Layout>
-      <Services />
+      <main className="pt-16">
+        <Services />
+      </main>
     </Layout>
   );
 }

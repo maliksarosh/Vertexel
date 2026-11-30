@@ -1,7 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { Reveal } from "./Reveal";
 import { services } from "@/lib/defaults";
 
-export function Services() {
+export function Services({ showExploreLink = false }: { showExploreLink?: boolean }) {
   return (
     <section id="services" className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x">
@@ -44,6 +45,18 @@ export function Services() {
             </Reveal>
           ))}
         </div>
+        {showExploreLink && (
+          <Reveal>
+            <div className="mt-10">
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                Explore services →
+              </Link>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

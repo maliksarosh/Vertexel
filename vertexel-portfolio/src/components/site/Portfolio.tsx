@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { useProjects } from "@/hooks/useFirestore";
 
-export function Portfolio() {
+export function Portfolio({ showAllLink = false }: { showAllLink?: boolean }) {
   const { data: projects } = useProjects();
 
   return (
@@ -76,6 +76,18 @@ export function Portfolio() {
             </Reveal>
           ))}
         </div>
+        {showAllLink && (
+          <Reveal>
+            <div className="mt-10">
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                View all work →
+              </Link>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

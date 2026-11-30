@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Hero } from "@/components/site/Hero";
+import { Portfolio } from "@/components/site/Portfolio";
+import { Services } from "@/components/site/Services";
+import { About } from "@/components/site/About";
+import { Testimonials } from "@/components/site/Testimonials";
+import { FAQ } from "@/components/site/FAQ";
+import { ContactCTA } from "@/components/site/ContactCTA";
 import { useSiteSettings } from "@/hooks/useFirestore";
 
 export const Route = createFileRoute("/")({
@@ -29,6 +35,12 @@ function Home() {
     <Layout>
       <main>
         <Hero settings={settings} />
+        <Portfolio showAllLink />
+        <Services showExploreLink />
+        <About settings={settings} preview />
+        <Testimonials showMoreLink />
+        <FAQ preview showAllLink />
+        <ContactCTA />
       </main>
     </Layout>
   );

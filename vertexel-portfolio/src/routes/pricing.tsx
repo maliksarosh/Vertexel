@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
 function PricingPage() {
   return (
     <Layout>
-      <main>
+      <main className="pt-16">
         <FAQ />
       </main>
     </Layout>

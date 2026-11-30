@@ -1,10 +1,18 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { faqs } from "@/lib/defaults";
 
-export function FAQ() {
+export function FAQ({
+  preview = false,
+  showAllLink = false,
+}: {
+  preview?: boolean;
+  showAllLink?: boolean;
+}) {
   const [open, setOpen] = useState<number | null>(0);
+  const visibleFaqs = preview ? faqs.slice(0, 3) : faqs;
   return (
     <section className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x grid grid-cols-1 md:grid-cols-12 gap-12">
@@ -20,7 +28,7 @@ export function FAQ() {
         </div>
         <div className="md:col-span-8">
           <ul className="border-t border-border">
-            {faqs.map((f, i) => {
+            {visibleFaqs.map((f, i) => {
               const isOpen = open === i;
               return (
                 <li key={f.q} className="border-b border-border">
@@ -51,6 +59,18 @@ export function FAQ() {
               );
             })}
           </ul>
+          {showAllLink && (
+            <Reveal>
+              <div className="mt-8">
+                <Link
+                  to="/pricing"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                >
+                  See all FAQs →
+                </Link>
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

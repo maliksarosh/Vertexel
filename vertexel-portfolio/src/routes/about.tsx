@@ -23,7 +23,7 @@ function AboutPage() {
 
   return (
     <Layout>
-      <main>
+      <main className="pt-16">
         <About settings={settings} />
         <ExperienceTimeline />
       </main>

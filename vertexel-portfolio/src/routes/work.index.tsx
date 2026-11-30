@@ -16,5 +16,9 @@ export const Route = createFileRoute("/work/")({
 });
 
 function WorkIndexPage() {
-  return <Portfolio />;
+  return (
+    <main className="pt-16">
+      <Portfolio />
+    </main>
+  );
 }

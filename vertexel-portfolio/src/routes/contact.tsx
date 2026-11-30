@@ -22,7 +22,7 @@ function ContactPage() {
 
   return (
     <Layout>
-      <main>
+      <main className="pt-16">
         <Contact settings={settings} />
       </main>
     </Layout>

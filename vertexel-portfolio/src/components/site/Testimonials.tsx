@@ -1,7 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { Reveal } from "./Reveal";
 import { useTestimonials } from "@/hooks/useFirestore";
 
-export function Testimonials() {
+export function Testimonials({ showMoreLink = false }: { showMoreLink?: boolean }) {
   const { data } = useTestimonials();
   if (!data.length) return null;
   return (
@@ -26,6 +27,18 @@ export function Testimonials() {
             </Reveal>
           ))}
         </div>
+        {showMoreLink && (
+          <Reveal>
+            <div className="mt-10">
+              <Link
+                to="/testimonials"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                Read more reviews →
+              </Link>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

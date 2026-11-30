@@ -19,7 +19,7 @@ export const Route = createFileRoute("/testimonials")({
 function TestimonialsPage() {
   return (
     <Layout>
-      <main>
+      <main className="pt-16">
         <Testimonials />
       </main>
     </Layout>
