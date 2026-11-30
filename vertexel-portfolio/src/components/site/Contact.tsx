@@ -77,7 +77,7 @@ export function Contact({ settings }: { settings: SiteSettings }) {
             {settings.contactEmail && (
               <a
                 href={`mailto:${settings.contactEmail}`}
-                className="mt-8 inline-block text-lg text-primary hover:underline"
+                className="mt-8 inline-block text-lg text-accent-hover hover:underline"
               >
                 {settings.contactEmail}
               </a>
@@ -136,7 +136,7 @@ export function Contact({ settings }: { settings: SiteSettings }) {
                 <button
                   type="submit"
                   disabled={state === "sending"}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:opacity-90 disabled:opacity-50 transition"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:bg-accent-hover disabled:opacity-50 transition"
                 >
                   {state === "sending" ? "Sending…" : "Send message →"}
                 </button>

@@ -27,8 +27,8 @@ export function Services({ showExploreLink = false }: { showExploreLink?: boolea
             <Reveal key={s.n} delay={i * 0.05}>
               <div className="bg-background p-8 h-full group hover:bg-surface transition-colors">
                 <div className="flex items-start justify-between mb-8">
-                  <span className="text-xs font-mono text-primary">{s.n}</span>
-                  <span className="text-muted-foreground group-hover:text-primary transition-colors">↗</span>
+                  <span className="text-xs font-mono text-accent-hover">{s.n}</span>
+                  <span className="text-muted-foreground group-hover:text-accent-hover transition-colors">↗</span>
                 </div>
                 <h3 className="text-2xl font-medium mb-4">{s.title}</h3>
                 <div className="flex flex-wrap gap-2">
@@ -50,7 +50,7 @@ export function Services({ showExploreLink = false }: { showExploreLink?: boolea
             <div className="mt-10">
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-medium text-accent-hover hover:underline"
               >
                 Explore services →
               </Link>

@@ -50,9 +50,9 @@ export function Button({
     "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50";
   const v =
     variant === "primary"
-      ? "bg-primary text-primary-foreground hover:opacity-90"
+      ? "bg-primary text-primary-foreground hover:bg-accent-hover"
       : variant === "danger"
-      ? "bg-destructive text-destructive-foreground hover:opacity-90"
+      ? "bg-destructive text-destructive-foreground hover:bg-destructive-hover"
       : "border border-border hover:bg-muted";
   return <button {...props} className={`${base} ${v} ${className}`} />;
 }

@@ -82,7 +82,7 @@ export function SubmissionsTab() {
                     <div className="flex items-center gap-2">
                       <p className="font-medium truncate">{s.name}</p>
                       {!s.read && (
-                        <span className="text-[10px] uppercase tracking-wide bg-primary/20 text-primary rounded px-1.5 py-0.5">
+                        <span className="text-[10px] uppercase tracking-wide bg-surface-2 text-accent-hover rounded px-1.5 py-0.5">
                           new
                         </span>
                       )}
@@ -99,7 +99,7 @@ export function SubmissionsTab() {
                     <div className="flex gap-2">
                       <a
                         href={`mailto:${s.email}?subject=Re:%20your%20project%20inquiry`}
-                        className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90"
+                        className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:bg-accent-hover"
                       >
                         Reply by email
                       </a>

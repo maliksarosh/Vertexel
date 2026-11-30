@@ -18,7 +18,7 @@ export const Route = createFileRoute("/work/$slug")({
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
         <h1 className="font-display text-6xl mb-4">Not found</h1>
-        <Link to="/" className="text-primary underline">
+        <Link to="/" className="text-accent-hover underline">
           Back home
         </Link>
       </div>
@@ -114,7 +114,7 @@ function WorkDetail() {
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-primary hover:underline"
+                className="inline-flex items-center gap-2 text-accent-hover hover:underline"
               >
                 Visit project ↗
               </a>

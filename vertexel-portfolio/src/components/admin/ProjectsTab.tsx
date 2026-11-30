@@ -106,7 +106,7 @@ export function ProjectsTab() {
                   <span
                     className={`text-xs px-2 py-0.5 rounded-full ${
                       p.status === "published"
-                        ? "bg-primary/20 text-primary"
+                        ? "bg-surface-2 text-accent-hover"
                         : "bg-muted text-muted-foreground"
                     }`}
                   >

@@ -42,7 +42,7 @@ export function About({
             >
               {(preview ? stats.slice(0, 2) : stats).map((s) => (
                 <div key={s.k}>
-                  <div className="font-display text-3xl md:text-4xl text-primary">{s.v}</div>
+                  <div className="font-display text-3xl md:text-4xl text-accent-hover">{s.v}</div>
                   <div className="text-xs uppercase tracking-wider text-muted-foreground mt-1">
                     {s.k}
                   </div>
@@ -52,7 +52,7 @@ export function About({
             {preview && (
               <Link
                 to="/about"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent-hover hover:underline"
               >
                 More about us →
               </Link>

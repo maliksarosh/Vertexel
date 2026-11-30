@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -11,9 +11,35 @@ const links = [
 ];
 
 const inactiveLinkClassName =
-  "rounded-full px-3 py-2 text-muted-foreground hover:bg-black hover:text-white transition-colors";
+  "rounded-full px-3 py-2 text-muted-foreground hover:bg-surface-2 hover:text-foreground transition-colors";
 const activeLinkClassName =
   "rounded-full px-3 py-2 bg-primary text-primary-foreground transition-colors";
+
+function ThemeToggle() {
+  function toggleTheme() {
+    const currentTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem("vertexel-theme", nextTheme);
+    } catch (error) {
+      console.warn("Could not save the theme preference.", error);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
+      onClick={toggleTheme}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border hover:bg-surface-2 transition-colors"
+    >
+      <Sun className="theme-toggle-dark-icon h-4 w-4" aria-hidden="true" />
+      <Moon className="theme-toggle-light-icon h-4 w-4" aria-hidden="true" />
+    </button>
+  );
+}
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -58,22 +84,25 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <Link
-          to="/contact"
-          className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition"
-        >
-          Book a call
-        </Link>
-        <button
-          type="button"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMobileOpen((open) => !open)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link
+            to="/contact"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:bg-accent-hover transition"
+          >
+            Book a call
+          </Link>
+          <button
+            type="button"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border hover:bg-surface-2 transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </nav>
       {mobileOpen && (
         <div
@@ -94,7 +123,7 @@ export function Nav() {
             ))}
             <Link
               to="/contact"
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-accent-hover transition"
               onClick={() => setMobileOpen(false)}
             >
               Book a call

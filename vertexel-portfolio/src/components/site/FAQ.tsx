@@ -35,7 +35,7 @@ export function FAQ({
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-6 py-6 text-left hover:text-primary transition-colors"
+                    className="w-full flex items-center justify-between gap-6 py-6 text-left hover:text-accent-hover transition-colors"
                   >
                     <span className="text-lg md:text-xl font-medium">{f.q}</span>
                     <span className={`text-2xl transition-transform ${isOpen ? "rotate-45" : ""}`}>
@@ -64,7 +64,7 @@ export function FAQ({
               <div className="mt-8">
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-accent-hover hover:underline"
                 >
                   See all FAQs →
                 </Link>

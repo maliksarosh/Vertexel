@@ -56,7 +56,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
         >
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:opacity-90 transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:bg-accent-hover transition-transform hover:-translate-y-0.5"
           >
             Book a call →
           </Link>
@@ -108,24 +108,25 @@ function MonolithLogo() {
           {/* The diamond — same faceted mark as the Vertexel logo, sized to feel monolithic */}
           <svg
             viewBox="0 0 200 200"
-            className="w-[420px] h-[420px] md:w-[560px] md:h-[560px] lg:w-[680px] lg:h-[680px] drop-shadow-[0_60px_80px_rgba(0,0,0,0.25)]"
+            className="w-[420px] h-[420px] md:w-[560px] md:h-[560px] lg:w-[680px] lg:h-[680px]"
+            style={{ filter: "drop-shadow(0 60px 80px var(--shadow-color))" }}
           >
             <defs>
               <linearGradient id="tealFacet" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="oklch(0.88 0.14 180)" />
-                <stop offset="100%" stopColor="oklch(0.62 0.12 190)" />
+                <stop offset="0%" stopColor="var(--accent-hover)" />
+                <stop offset="100%" stopColor="var(--accent)" />
               </linearGradient>
               <linearGradient id="tealFacet2" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="oklch(0.72 0.14 185)" />
-                <stop offset="100%" stopColor="oklch(0.42 0.08 210)" />
+                <stop offset="0%" stopColor="var(--accent)" />
+                <stop offset="100%" stopColor="var(--accent-hover)" />
               </linearGradient>
               <linearGradient id="violetFacet" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="oklch(0.72 0.18 290)" />
-                <stop offset="100%" stopColor="oklch(0.42 0.14 285)" />
+                <stop offset="0%" stopColor="var(--accent-hover)" />
+                <stop offset="100%" stopColor="var(--accent)" />
               </linearGradient>
               <linearGradient id="violetFacet2" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="oklch(0.62 0.16 300)" />
-                <stop offset="100%" stopColor="oklch(0.32 0.10 285)" />
+                <stop offset="0%" stopColor="var(--accent)" />
+                <stop offset="100%" stopColor="var(--accent-hover)" />
               </linearGradient>
             </defs>
             {/* top */}
@@ -137,7 +138,8 @@ function MonolithLogo() {
             {/* subtle edge highlight */}
             <polyline
               points="100,10 100,190"
-              stroke="oklch(1 0 0 / 30%)"
+              stroke="var(--text)"
+              strokeOpacity={0.3}
               strokeWidth="1"
               fill="none"
             />

@@ -32,7 +32,7 @@ export function Testimonials({ showMoreLink = false }: { showMoreLink?: boolean 
             <div className="mt-10">
               <Link
                 to="/testimonials"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-medium text-accent-hover hover:underline"
               >
                 Read more reviews →
               </Link>

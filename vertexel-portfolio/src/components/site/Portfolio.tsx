@@ -63,14 +63,14 @@ export function Portfolio({ showAllLink = false }: { showAllLink?: boolean }) {
                 </motion.div>
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="text-xl md:text-2xl font-medium group-hover:text-primary transition-colors">
+                    <h3 className="text-xl md:text-2xl font-medium group-hover:text-accent-hover transition-colors">
                       {p.title}
                     </h3>
                     {p.blurb && (
                       <p className="mt-1 text-sm text-muted-foreground">{p.blurb}</p>
                     )}
                   </div>
-                  <span className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all">→</span>
+                  <span className="text-muted-foreground group-hover:text-accent-hover group-hover:translate-x-1 transition-all">→</span>
                 </div>
               </Link>
             </Reveal>
@@ -81,7 +81,7 @@ export function Portfolio({ showAllLink = false }: { showAllLink?: boolean }) {
             <div className="mt-10">
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-medium text-accent-hover hover:underline"
               >
                 View all work →
               </Link>

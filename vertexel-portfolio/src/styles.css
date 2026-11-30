@@ -2,7 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -25,8 +25,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -36,36 +36,65 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-accent-hover: var(--accent-hover);
+  --color-overlay: var(--overlay);
+  --color-destructive-hover: var(--destructive-hover);
 }
 
 :root {
   --radius: 0.75rem;
+  color-scheme: dark;
 
-  /* Vertexel palette: crisp white background with layered greys and near-black ink. */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0 0);
-  --surface: oklch(0.96 0 0);
-  --surface-2: oklch(0.92 0 0);
+  --bg: #0B0D10;
+  --surface: #14171C;
+  --surface-2: #1B1F26;
+  --border: #262B33;
+  --text: #F2F4F7;
+  --muted: #9AA3AF;
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
 
-  --card: oklch(0.98 0 0);
-  --card-foreground: oklch(0.15 0 0);
-  --popover: oklch(0.99 0 0);
-  --popover-foreground: oklch(0.15 0 0);
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: #000000;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --accent-foreground: #000000;
+  --destructive: #F87171;
+  --destructive-hover: #FCA5A5;
+  --destructive-foreground: #0B0D10;
+  --input: var(--border);
+  --ring: var(--accent-hover);
+  --overlay: rgb(0 0 0 / 80%);
+  --grid-line: rgb(242 244 247 / 4%);
+  --shadow-color: rgb(0 0 0 / 25%);
+}
 
-  --primary: oklch(0.20 0 0);                 /* near-black ink */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.55 0 0);               /* mid grey */
-  --secondary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.30 0 0);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.55 0.20 25);
-  --destructive-foreground: oklch(0.99 0 0);
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  --border: oklch(0.15 0 0 / 12%);
-  --input: oklch(0.15 0 0 / 14%);
-  --ring: oklch(0.20 0 0);
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F1F3F5;
+  --border: #D1D5DB;
+  --text: #111827;
+  --muted: #4B5563;
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+
+  --primary-foreground: #FFFFFF;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B91C1C;
+  --destructive-hover: #991B1B;
+  --destructive-foreground: #FFFFFF;
+  --overlay: rgb(0 0 0 / 60%);
+  --grid-line: rgb(11 13 16 / 4%);
+  --shadow-color: rgb(0 0 0 / 18%);
 }
 
 @layer base {
@@ -81,6 +110,26 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  option {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
   }
   ::selection {
     background: var(--color-primary);
@@ -111,7 +160,20 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, oklch(0 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0 0 0 / 4%) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+.theme-toggle-dark-icon,
+.theme-toggle-light-icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-dark-icon {
+  display: block;
+}
+
+:root[data-theme="light"] .theme-toggle-light-icon {
+  display: block;
 }
