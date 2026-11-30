@@ -1,9 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Nav } from "@/components/site/Nav";
-import { Footer } from "@/components/site/Footer";
 import { Reveal } from "@/components/site/Reveal";
-import { fetchProjectBySlug, useSiteSettings } from "@/hooks/useFirestore";
+import { fetchProjectBySlug } from "@/hooks/useFirestore";
 import type { Project } from "@/lib/types";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -34,7 +32,6 @@ function titleize(slug: string) {
 
 function WorkDetail() {
   const { slug } = Route.useParams();
-  const { data: settings } = useSiteSettings();
   const [project, setProject] = useState<Project | null | undefined>(undefined);
 
   useEffect(() => {
@@ -51,101 +48,97 @@ function WorkDetail() {
   if (!project) throw notFound();
 
   return (
-    <div className="min-h-screen bg-background">
-      <Nav />
-      <article className="pt-40 pb-24">
-        <div className="container-x">
-          <Reveal>
-            <Link
-              to="/"
-              className="text-sm text-muted-foreground hover:text-foreground mb-8 inline-block"
-            >
-              ← Back to work
-            </Link>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.tags.map((t) => (
-                <span
-                  key={t}
-                  className="text-xs px-3 py-1 rounded-full bg-surface border border-border"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] text-balance max-w-5xl">
-              {project.title}
-            </h1>
-            {project.blurb && (
-              <p className="mt-6 text-xl text-muted-foreground max-w-2xl">{project.blurb}</p>
-            )}
-          </Reveal>
-
-          {project.coverUrl && (
-            <Reveal delay={0.15}>
-              <div className="mt-16 mx-auto flex max-h-[70vh] max-w-4xl items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
-                <img
-                  src={project.coverUrl}
-                  alt={project.title}
-                  className="block max-h-[70vh] max-w-full object-contain"
-                />
-              </div>
-            </Reveal>
-          )}
-
-          <div className="mt-24 grid grid-cols-1 md:grid-cols-12 gap-12">
-            <div className="md:col-span-8 space-y-16">
-              <Section title="The problem" body={project.problem} />
-              <Section title="Our solution" body={project.solution} />
-              <Section title="Outcome" body={project.outcome} />
-            </div>
-            <aside className="md:col-span-4 space-y-8">
-              <div>
-                <h4 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">
-                  Tech stack
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs px-3 py-1 rounded-full bg-surface border border-border"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-primary hover:underline"
-                >
-                  Visit project ↗
-                </a>
-              )}
-            </aside>
+    <article className="pt-40 pb-24">
+      <div className="container-x">
+        <Reveal>
+          <Link
+            to="/"
+            className="text-sm text-muted-foreground hover:text-foreground mb-8 inline-block"
+          >
+            ← Back to work
+          </Link>
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.tags.map((t) => (
+              <span
+                key={t}
+                className="text-xs px-3 py-1 rounded-full bg-surface border border-border"
+              >
+                {t}
+              </span>
+            ))}
           </div>
-
-          {project.gallery.length > 0 && (
-            <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {project.gallery.map((g, i) => (
-                <Reveal key={i} delay={i * 0.05}>
-                  <div className="flex max-h-[70vh] items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
-                    <img
-                      src={g}
-                      alt=""
-                      className="block max-h-[70vh] max-w-full object-contain"
-                    />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] text-balance max-w-5xl">
+            {project.title}
+          </h1>
+          {project.blurb && (
+            <p className="mt-6 text-xl text-muted-foreground max-w-2xl">{project.blurb}</p>
           )}
+        </Reveal>
+
+        {project.coverUrl && (
+          <Reveal delay={0.15}>
+            <div className="mt-16 mx-auto flex max-h-[70vh] max-w-4xl items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
+              <img
+                src={project.coverUrl}
+                alt={project.title}
+                className="block max-h-[70vh] max-w-full object-contain"
+              />
+            </div>
+          </Reveal>
+        )}
+
+        <div className="mt-24 grid grid-cols-1 md:grid-cols-12 gap-12">
+          <div className="md:col-span-8 space-y-16">
+            <Section title="The problem" body={project.problem} />
+            <Section title="Our solution" body={project.solution} />
+            <Section title="Outcome" body={project.outcome} />
+          </div>
+          <aside className="md:col-span-4 space-y-8">
+            <div>
+              <h4 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">
+                Tech stack
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {project.techStack.map((t) => (
+                  <span
+                    key={t}
+                    className="text-xs px-3 py-1 rounded-full bg-surface border border-border"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-primary hover:underline"
+              >
+                Visit project ↗
+              </a>
+            )}
+          </aside>
         </div>
-      </article>
-      <Footer settings={settings} />
-    </div>
+
+        {project.gallery.length > 0 && (
+          <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {project.gallery.map((g, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <div className="flex max-h-[70vh] items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
+                  <img
+                    src={g}
+                    alt=""
+                    className="block max-h-[70vh] max-w-full object-contain"
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
   );
 }
 

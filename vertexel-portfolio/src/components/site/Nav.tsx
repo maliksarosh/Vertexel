@@ -1,22 +1,35 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#experience", label: "Experience" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { to: "/work", label: "Work" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/contact", label: "Contact" },
 ];
+
+const inactiveLinkClassName =
+  "rounded-full px-3 py-2 text-muted-foreground hover:bg-black hover:text-white transition-colors";
+const activeLinkClassName =
+  "rounded-full px-3 py-2 bg-primary text-primary-foreground transition-colors";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -34,23 +47,61 @@ export function Nav() {
         </Link>
         <ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
           {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="rounded-full px-3 py-2 hover:bg-black hover:text-white transition-colors"
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                className={inactiveLinkClassName}
+                activeProps={{ className: activeLinkClassName }}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        <a
-          href="#contact"
-          className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition"
+        <Link
+          to="/contact"
+          className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition"
         >
           Book a call
-        </a>
+        </Link>
+        <button
+          type="button"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </nav>
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="md:hidden border-t border-border bg-background/95 backdrop-blur-md"
+        >
+          <nav className="container-x flex flex-col gap-2 py-4" aria-label="Mobile navigation">
+            {links.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`${inactiveLinkClassName} w-full`}
+                activeProps={{ className: `${activeLinkClassName} w-full` }}
+                onClick={() => setMobileOpen(false)}
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link
+              to="/contact"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
+              onClick={() => setMobileOpen(false)}
+            >
+              Book a call
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

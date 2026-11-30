@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import type { SiteSettings } from "@/lib/types";
 
@@ -53,18 +54,18 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           transition={{ duration: 0.6, delay: 0.65 }}
           className="mt-12 flex flex-wrap gap-3"
         >
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:opacity-90 transition-transform hover:-translate-y-0.5"
           >
             Book a call →
-          </a>
-          <a
-            href="#work"
+          </Link>
+          <Link
+            to="/work"
             className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:bg-surface transition-transform hover:-translate-y-0.5"
           >
             See recent work
-          </a>
+          </Link>
         </motion.div>
       </div>
 

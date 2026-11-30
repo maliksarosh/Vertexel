@@ -1,14 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav } from "@/components/site/Nav";
+import { Layout } from "@/components/site/Layout";
 import { Hero } from "@/components/site/Hero";
-import { Services } from "@/components/site/Services";
-import { Portfolio } from "@/components/site/Portfolio";
-import { ExperienceTimeline } from "@/components/site/ExperienceTimeline";
-import { About } from "@/components/site/About";
-import { Testimonials } from "@/components/site/Testimonials";
-import { FAQ } from "@/components/site/FAQ";
-import { Contact } from "@/components/site/Contact";
-import { Footer } from "@/components/site/Footer";
 import { useSiteSettings } from "@/hooks/useFirestore";
 
 export const Route = createFileRoute("/")({
@@ -34,19 +26,10 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { data: settings } = useSiteSettings();
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Nav />
+    <Layout>
       <main>
         <Hero settings={settings} />
-        <Portfolio />
-        <Services />
-        <ExperienceTimeline />
-        <About settings={settings} />
-        <Testimonials />
-        <FAQ />
-        <Contact settings={settings} />
       </main>
-      <Footer settings={settings} />
-    </div>
+    </Layout>
   );
 }

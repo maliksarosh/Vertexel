@@ -1,4 +1,5 @@
 import type { SiteSettings } from "@/lib/types";
+import { Link } from "@tanstack/react-router";
 
 function SocialIcon({ platform }: { platform: string }) {
   const iconClassName = "h-4 w-4";
@@ -73,9 +74,14 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       </div>
       <div className="container-x mt-10 pt-6 border-t border-border flex flex-col md:flex-row justify-between gap-2 text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} Vertexel. All rights reserved.</span>
-        <a href="/admin" className="hover:text-foreground transition-colors">
-          Admin
-        </a>
+        <nav className="flex flex-wrap gap-4" aria-label="Footer navigation">
+          <Link to="/testimonials" className="hover:text-foreground transition-colors">
+            Testimonials
+          </Link>
+          <Link to="/pricing" className="hover:text-foreground transition-colors">
+            Pricing
+          </Link>
+        </nav>
       </div>
     </footer>
   );
