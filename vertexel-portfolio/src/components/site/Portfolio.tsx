@@ -7,7 +7,7 @@ export function Portfolio() {
   const { data: projects } = useProjects();
 
   return (
-    <section id="work" className="pt-0 pb-24 md:pb-32 border-t border-border">
+    <section id="work" className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">

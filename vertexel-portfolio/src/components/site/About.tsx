@@ -3,7 +3,7 @@ import type { SiteSettings } from "@/lib/types";
 
 export function About({ settings }: { settings: SiteSettings }) {
   return (
-    <section id="about" className="py-24 md:py-32 border-t border-border">
+    <section id="about" className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x grid grid-cols-1 md:grid-cols-12 gap-12">
         <div className="md:col-span-5">
           <Reveal>

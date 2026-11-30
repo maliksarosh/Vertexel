@@ -5,7 +5,7 @@ export function ExperienceTimeline() {
   const { data } = useExperience();
 
   return (
-    <section id="experience" className="py-24 md:py-32 border-t border-border">
+    <section id="experience" className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">

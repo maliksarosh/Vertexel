@@ -6,7 +6,7 @@ import { faqs } from "@/lib/defaults";
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-24 md:py-32 border-t border-border">
+    <section className="pt-6 pb-24 md:pt-8 md:pb-32 border-t border-border">
       <div className="container-x grid grid-cols-1 md:grid-cols-12 gap-12">
         <div className="md:col-span-4">
           <Reveal>
