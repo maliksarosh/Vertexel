@@ -82,8 +82,12 @@ function WorkDetail() {
 
           {project.coverUrl && (
             <Reveal delay={0.15}>
-              <div className="mt-16 rounded-2xl overflow-hidden border border-border">
-                <img src={project.coverUrl} alt={project.title} className="w-full" />
+              <div className="mt-16 mx-auto flex max-h-[70vh] max-w-4xl items-center justify-center overflow-hidden rounded-2xl border border-border bg-surface">
+                <img
+                  src={project.coverUrl}
+                  alt={project.title}
+                  className="block max-h-[70vh] max-w-full object-contain"
+                />
               </div>
             </Reveal>
           )}
